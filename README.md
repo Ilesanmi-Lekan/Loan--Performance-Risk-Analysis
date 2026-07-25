@@ -2,7 +2,7 @@
 
 An interactive analytics project evaluating loan disbursement, default rates, and risk factors to optimize lending portfolio profitability.
 
-![Loan Performance Dashboard](screenshot (72).png)
+![Loan Performance Dashboard](LoanDefault.png)
 
 ---
 
