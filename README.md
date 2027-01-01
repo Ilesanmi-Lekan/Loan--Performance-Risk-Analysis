@@ -1,6 +1,6 @@
 # 📊 Loan Performance & Default Risk Dashboard (#Gbese)
 
-An interactive analytics project evaluating loan disbursement, default rates, and risk factors to optimize lending portfolio profitability.
+An interactive analytics project evaluating loan disbursement, default rates and risk factors in a lending portfolio.
 
 ![Loan Performance Dashboard](LoanDefault.png)
 
@@ -8,51 +8,60 @@ An interactive analytics project evaluating loan disbursement, default rates, an
 
 ## 📌 Executive Summary
 
-This project analyzes **22,593 loans** disbursed across **4,368 customers** to identify critical default drivers and assess overall portfolio health. Despite generating an **Expected Margin of 16%**, the portfolio experienced a severe **Net Profit/Loss of -19%** due to a high **Default Rate of 22%** and significant **Principal Loss (₦14,720,000)**.
+This project analyses **4,368 loans** worth **₦77.79m**, one for each of 4,368 customers, to identify default drivers and assess portfolio health. Interest was expected to make up **16%** of the total amount due. However, a **22% default rate** led to **₦14.72m in principal losses** and a **net loss of ₦2.84m**, equal to 19% of expected interest or 3.7% of the amount disbursed.
 
 ---
 
-## 📈 Key Performance Indicators (KPIs)
+## 📈 Key Performance Indicators
 
-| Metric | Value | Insight |
+| Metric | Value | Meaning |
 | :--- | :--- | :--- |
-| **Total Disbursed** | ₦77,790,000 | Total value of capital issued. |
-| **Expected Return** | ₦92,852,225.70 | Projected gross revenue. |
-| **Expected Margin** | 16% | Target profit percentage prior to defaults. |
-| **Profit Earned** | ₦11,878,750.70 | Realized earnings from successful repayments. |
-| **Default Rate** | **22%** | High risk factor across portfolio categories. |
-| **Principal Loss** | **₦14,720,000** | Capital unrecovered due to default. |
-| **Net Profit/Loss** | **-19%** | Overall margin eroded by non-performing loans. |
+| **Total Disbursed** | ₦77,790,000 | Capital issued |
+| **Total Amount Due** | ₦92,852,225.70 | Principal plus expected interest |
+| **Expected Interest** | ₦15,062,225.70 | 16% of total amount due |
+| **Interest Earned** | ₦11,878,750.70 | Interest from repaid loans |
+| **Default Rate** | **22%** | 952 of 4,368 loans |
+| **Principal Loss** | **₦14,720,000** | Principal on defaulted loans |
+| **Net Loss** | **₦2,841,249.30** | Interest earned minus principal loss |
 
 ---
 
-## 🔍 Key Findings & Insights
+## 🔍 Key Findings
 
-### 1. Risk Driver: Employment Status
-* **Permanent employees** exhibit the highest overall default volume, followed closely by **informal workers** (no specified employment status).
-* **Contract** and **Retired** individuals demonstrated the lowest default rates.
+### 1. Employment Status
+* **Permanent employees** had the most defaults (481), with a 21% default rate.
+* **Informal workers** had 389 defaults and a higher rate of 24%.
+* **Students** had the highest rate at 27%, based on only 111 loans.
+* **Contract** and **Retired** groups are too small (5 loans combined) to draw conclusions.
 
-### 2. Risk Driver: Loan Terms & Volumes
-* **30-Day Loans** dominate volume (**16,100 loans** approved out of 22,593), yet they carry the highest proportion of defaults.
-* **60-Day Loans** follow (**2,754 approved**), whereas **90-day terms** show significantly lower probability of default.
+### 2. Loan Terms
 
-### 3. Risk Driver: Demographics & Bank Accounts
-* **Young Adults (< 25 years)** represent the highest risk demographic with a **30% default rate**, compared to **Elderly (46+)** at **~21%**.
-* **Access Bank** borrowers recorded a **24% default rate** (₦5.51M volume), outperforming **GTBank** on risk despite GTBank holding the largest loan volume (₦21.65M at **22% default rate**).
-* Borrowers with **Savings Accounts** accounted for **₦39.76M** in approved loans, defaulting at **24%**.
+| Term | Loans | Default Rate |
+| :--- | :--- | :--- |
+| 15 days | 919 | 23% |
+| 30 days | 3,129 | 22% |
+| 60 days | 288 | 23% |
+| 90 days | 32 | 19% |
+
+Default rates are similar across terms. The 90-day sample is too small for a firm conclusion.
+
+### 3. Age, Banks and Account Type
+* **Young Adults (21–25)** had the highest default rate of any age group at **30%**, compared with about **18%** for the Elderly (46+). Age group was missing for 1,099 records.
+* **Access Bank** customers defaulted at **24%** (₦5.51m disbursed), compared with **22%** for GTBank, which had the largest volume (₦21.65m).
+* **Savings account** holders received **₦39.76m** and defaulted at **24%**.
 
 ---
 
-## 💡 Recommendations & Action Plan
+## 💡 Recommendations to Test
 
-1. **Tighten Underwriting for Short-Term Loans:** Re-evaluate credit scoring for 30-day term applications to mitigate volume-heavy defaults.
-2. **Age-Based Risk Mitigation:** Implement stricter credit limits or require additional guarantors for applicants under 25 years of age.
-3. **Employer Verification:** Restructure default recovery mechanisms targeting permanent employees, as job security has not correlated with higher repayment rates in this portfolio.
-4. **Bank Partner Audits:** Investigate credit profile differences among Access Bank account holders to reduce their 24% default exposure.
+1. **Review 30-day loan checks:** they account for most loans, so improvements there could have the largest effect.
+2. **Investigate younger borrower risk:** test affordability checks and smaller starting limits, subject to fairness and legal review.
+3. **Strengthen repayment follow-up:** include salaried borrowers, as permanent employment did not prevent defaults.
+4. **Monitor segments before acting:** look further into informal workers and savings account holders.
 
 ---
 
 ## 🛠️ Tools & Data Source
 
-* **Tools Used:** Power BI / Data Visualization Tool, Excel / SQL (Data Prep)
-* **Dataset Period:** July 2017 *(Fictional/educational dataset)*
+* **Tools Used:** Microsoft Excel (Power Query, Pivot Tables, Dashboard)
+* **Dataset Period:** July 2017 *(fictional/educational dataset)*
